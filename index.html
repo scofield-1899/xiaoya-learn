@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小豆芽学堂 · 小学学习平台</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">芽</div>
+      <div class="brand-text">
+        <strong>小豆芽学堂</strong>
+        <span>每天进步一点点</span>
+      </div>
+    </div>
+    <nav class="nav" id="nav">
+      <button class="nav-item active" data-page="home">首页</button>
+      <button class="nav-item" data-page="tasks">学习任务</button>
+      <button class="nav-item" data-page="listening">英语听力</button>
+      <button class="nav-item" data-page="badges">勋章墙</button>
+      <button class="nav-item" data-page="progress">我的进度</button>
+    </nav>
+    <div class="topbar-right">
+      <span class="cloud-badge" id="cloudBadge">☁️ 题库连接中…</span>
+      <div class="streak-pill" title="连续学习天数">🔥 <span id="topStreak">0</span> 天</div>
+      <div class="xp-pill" title="累计经验值">✦ <span id="topXp">0</span> XP</div>
+      <button class="avatar" id="avatarBtn" title="点击修改昵称和年级">小</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 首页 -->
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <div class="hero-left">
+          <p class="eyebrow" id="greeting">你好呀，小朋友！</p>
+          <h1>今天也要<span class="highlight">元气满满</span>地学习哦</h1>
+          <p class="hero-desc">完成小任务，收集小勋章，看见每天成长的自己。</p>
+          <div class="hero-actions">
+            <button class="btn primary" id="startToday">开始今日学习 <span>→</span></button>
+            <button class="btn ghost" data-page="listening">🎧 英语听力训练</button>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sun"></div>
+          <div class="cloud c1"></div>
+          <div class="cloud c2"></div>
+          <div class="hill h1"></div>
+          <div class="hill h2"></div>
+          <div class="sprout"><div class="leaf l1"></div><div class="leaf l2"></div><div class="stem"></div></div>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card"><span class="stat-icon xp">✦</span><div><p>累计经验</p><strong id="statXp">0</strong><small>XP</small></div></div>
+        <div class="stat-card"><span class="stat-icon done">✓</span><div><p>已完成任务</p><strong id="statDone">0</strong><small>个</small></div></div>
+        <div class="stat-card"><span class="stat-icon fire">🔥</span><div><p>连续学习</p><strong id="statStreak">0</strong><small>天</small></div></div>
+        <div class="stat-card"><span class="stat-icon medal">🏅</span><div><p>获得勋章</p><strong id="statBadges">0</strong><small>枚</small></div></div>
+      </div>
+
+      <div class="home-filter">
+        <span class="filter-label">我想学：</span>
+        <div class="grade-select"><label for="homeGradeSelect">年级</label><select id="homeGradeSelect"></select></div>
+        <div class="grade-select"><label for="homeUnitSelect">单元</label><select id="homeUnitSelect"></select></div>
+        <div class="subject-tabs home-subjects" id="homeSubjectTabs">
+          <button class="subject-tab active" data-subject="all">全部学科</button>
+          <button class="subject-tab" data-subject="语文">语文</button>
+          <button class="subject-tab" data-subject="数学">数学</button>
+          <button class="subject-tab" data-subject="英语">英语</button>
+        </div>
+      </div>
+
+      <div class="home-grid">
+        <div class="panel">
+          <div class="panel-head"><h2>今日推荐 <small id="recommendHint"></small></h2><button class="link-btn" data-page="tasks">查看全部 →</button></div>
+          <div class="recommend-list" id="recommendList"></div>
+        </div>
+        <div class="panel daily-panel">
+          <div class="panel-head"><h2>每日目标</h2><span class="date-chip" id="todayDate"></span></div>
+          <div class="daily-ring" id="dailyRing">
+            <div class="ring-inner"><strong id="dailyCount">0/10</strong><span>今日任务</span></div>
+          </div>
+          <p class="daily-tip" id="dailyTip">今天完成 10 个小任务，就能获得额外奖励！</p>
+          <div class="bonus-row"><span>🎁</span><div><strong>每日全勤奖励</strong><small>完成 10 个任务 +100 XP</small></div><span class="bonus-status" id="bonusStatus">未领取</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 学习任务 -->
+    <section class="page" id="page-tasks">
+      <div class="section-head">
+        <div><p class="eyebrow">LEARNING TASKS</p><h1>学习任务</h1><p class="sub">按人教版知识点编排（题目原创）；语文以阅读理解和写作为主，答题每次随机抽 10 题。</p></div>
+        <div class="filter-group">
+          <div class="grade-select"><label for="gradeSelect">年级</label><select id="gradeSelect"></select></div>
+          <div class="grade-select"><label for="taskUnitSelect">单元</label><select id="taskUnitSelect"></select></div>
+        </div>
+      </div>
+      <div class="subject-tabs" id="subjectTabs">
+        <button class="subject-tab active" data-subject="all">全部</button>
+        <button class="subject-tab" data-subject="语文">语文</button>
+        <button class="subject-tab" data-subject="数学">数学</button>
+        <button class="subject-tab" data-subject="英语">英语</button>
+      </div>
+
+      <div class="task-grid" id="taskGrid"></div>
+    </section>
+
+    <!-- 英语听力训练（独立页，人教版 PEP 四上 / 六上） -->
+    <section class="page" id="page-listening">
+      <div class="section-head">
+        <div><p class="eyebrow">ENGLISH LISTENING</p><h1>英语听力训练</h1><p class="sub">人教版 PEP 四上 / 六上 · 单词音频 + 课文音频/视频，点开即听，边听边跟读。</p></div>
+        <div class="filter-group">
+          <div class="grade-select"><label for="listenGradeSelect">年级</label><select id="listenGradeSelect"></select></div>
+          <div class="grade-select"><label for="listenUnitSelect">单元</label><select id="listenUnitSelect"></select></div>
+        </div>
+      </div>
+
+      <section class="audio-panel" id="audioPanel">
+        <div class="audio-head">
+          <div>
+            <p class="eyebrow">LISTEN & LEARN</p>
+            <h2 id="audioPanelTitle">英语听力训练</h2>
+            <small id="audioPanelDesc"></small>
+          </div>
+          <span class="audio-count" id="audioCount">共 0 段</span>
+        </div>
+        <div class="audio-tabs" id="audioTabs"></div>
+        <div class="audio-hint" id="audioHint"></div>
+        <div class="audio-grid" id="audioGrid"></div>
+      </section>
+    </section>
+
+    <!-- 勋章墙 -->
+    <section class="page" id="page-badges">
+      <div class="section-head">
+        <div><p class="eyebrow">BADGE COLLECTION</p><h1>我的勋章墙</h1><p class="sub">每一枚勋章，都是努力留下的痕迹。</p></div>
+        <div class="badge-count"><strong id="badgeCount">0</strong><span> / <span id="badgeTotal">0</span> 已解锁</span></div>
+      </div>
+      <div class="badge-grid" id="badgeGrid"></div>
+    </section>
+
+    <!-- 我的进度 -->
+    <section class="page" id="page-progress">
+      <div class="section-head">
+        <div><p class="eyebrow">MY PROGRESS</p><h1>学习进度</h1><p class="sub">看看这段时间，你走过了多远的路。</p></div>
+        <button class="btn ghost" id="resetBtn">重置学习数据</button>
+      </div>
+      <div class="progress-top">
+        <div class="panel level-panel">
+          <div class="level-head"><div class="level-badge" id="levelBadge">Lv.1</div><div><h2 id="levelTitle">学习新星</h2><p id="levelHint">再获得 100 XP 升级</p></div></div>
+          <div class="bar"><div class="bar-fill" id="levelBar"></div></div>
+          <div class="bar-labels"><span id="levelCurrent">0 XP</span><span id="levelNext">100 XP</span></div>
+        </div>
+        <div class="panel subject-panel"><h2>学科完成度</h2><div id="subjectProgress"></div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>最近学习记录</h2></div>
+        <div id="historyList" class="history-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 答题弹窗 -->
+  <div class="modal-backdrop" id="quizModal" hidden>
+    <div class="modal quiz-modal">
+      <button class="close-btn" id="quizClose">×</button>
+      <div class="quiz-head">
+        <div><p class="eyebrow" id="quizSubject">语文</p><h2 id="quizTitle">拼音小达人</h2></div>
+        <div class="quiz-step" id="quizStep">1 / 3</div>
+      </div>
+      <div class="quiz-progress"><div class="bar-fill" id="quizBar"></div></div>
+      <div id="quizBody"></div>
+    </div>
+  </div>
+
+  <!-- 结果弹窗 -->
+  <div class="modal-backdrop" id="resultModal" hidden>
+    <div class="modal result-modal">
+      <div class="result-emoji" id="resultEmoji">🎉</div>
+      <h2 id="resultTitle">闯关成功！</h2>
+      <p id="resultDesc">你真棒！</p>
+      <div class="result-score"><div><strong id="resultScore">3/3</strong><span>答对题数</span></div><div><strong id="resultXp">+20</strong><span>获得经验</span></div></div>
+      <div class="new-badges" id="newBadges"></div>
+      <button class="btn primary wide" id="resultClose">继续学习</button>
+    </div>
+  </div>
+
+  <!-- 设置弹窗 -->
+  <div class="modal-backdrop" id="profileModal" hidden>
+    <div class="modal profile-modal">
+      <button class="close-btn" id="profileClose">×</button>
+      <h2>我的资料</h2>
+      <label class="field">昵称<input id="nameInput" maxlength="12" placeholder="给自己起个名字"></label>
+      <label class="field">年级<select id="profileGradeSelect"></select></label>
+      <button class="btn primary wide" id="saveProfile">保存</button>
+    </div>
+  </div>
+
+  <!-- 写作练习弹窗 -->
+  <div class="modal-backdrop" id="writingModal" hidden>
+    <div class="modal writing-modal">
+      <button class="close-btn" id="writingClose">×</button>
+      <p class="eyebrow">WRITING PRACTICE</p>
+      <h2 id="writingTitle">写作训练</h2>
+      <p class="writing-sub" id="writingSubject"></p>
+      <p class="writing-prompt" id="writingPrompt"></p>
+      <p class="writing-count" id="writingCount"></p>
+      <details class="writing-outline"><summary>看看写作提纲</summary><ol id="writingOutline"></ol></details>
+      <textarea id="writingDraft" placeholder="在这里写下你的作文……" spellcheck="false"></textarea>
+      <div class="writing-char" id="writingCharCount">已写 0 字</div>
+      <h3 class="writing-check-title">写完后对照清单自评</h3>
+      <div class="writing-checklist" id="writingChecklist"></div>
+      <button class="btn primary wide" id="writingSubmit">提交并自评</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="content.js"></script>
+  <script src="content-more.js"></script>
+  <script src="content-extra.js"></script>
+  <script src="content-review.js"></script>
+  <script src="chinese-practice.js"></script>
+  <script src="question-generator.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@latest/lib/index.global.js"></script>
+  <script src="cloud-config.js"></script>
+  <script src="cloud-bank.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
