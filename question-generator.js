@@ -564,9 +564,15 @@ function chineseQuestionEnhanced(rand) {
 }
 
 /* ---------- 汇总：1-3 年级保持 20 题原始池；4-6 年级扩充到 120 题 ---------- */
+// 题池按「任务 + 当天日期」做种子：每天自动换一批新题，无需部署
+function todaySeed() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
 function buildQuestionPool(task) {
-  if (task._pool) return task._pool;
-  const rand = seededRandom(task.id);
+  const day = todaySeed();
+  if (task._pool && task._poolDay === day) return task._pool; // 跨天自动失效，页面整夜开着也会换新题
+  const rand = seededRandom(task.id + '|' + day);
   const pool = task.questions.map((q, i) => {
     const item = { q: q.q, options: q.options.slice(), answer: q.answer, key: 'o' + i };
     if (q.passage) item.passage = q.passage;
@@ -591,5 +597,6 @@ function buildQuestionPool(task) {
     pool.push({ q: gen.q, options: gen.options, answer: gen.answer, key: 'g' + pool.length });
   }
   task._pool = pool;
+  task._poolDay = day;
   return pool;
 }
