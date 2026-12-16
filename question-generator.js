@@ -14,10 +14,53 @@ function shuffleWith(rand, arr) {
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
   return a;
 }
+// 干扰项不足时的智能补位：按答案形态生成合理干扰项，避免 "正确答案（1）" 这种一眼假的选项
+function smartDistract(correct, existing, rand) {
+  const s = String(correct);
+  const cands = [];
+  const fm = s.match(/^(-?\d+)\/(-?\d+)$/); // 分数 a/b
+  if (fm) {
+    const a = parseInt(fm[1], 10), b = parseInt(fm[2], 10);
+    [[a + 1, b], [a - 1, b], [a, b + 1], [a, b - 1], [a + 2, b], [a, b + 2], [a - 2, b], [a + 3, b]].forEach(p => {
+      if (p[1] !== 0) cands.push(`${p[0]}/${p[1]}`);
+    });
+  } else {
+    const nm = s.match(/^(-?\d+(?:\.\d+)?)(.*)$/); // 数字（可带单位/后缀）
+    if (nm) {
+      const num = parseFloat(nm[1]), suf = nm[2];
+      const dec = nm[1].indexOf('.') >= 0 ? nm[1].split('.')[1].length : 0;
+      const steps = shuffleWith(rand, [1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6, 8, -8, 10, -10, 12, -12]);
+      for (const o of steps) {
+        const v = num + o;
+        if (v < 0) continue;
+        cands.push((dec > 0 ? v.toFixed(dec) : String(v)) + suf);
+      }
+    }
+  }
+  if (cands.length === 0 && /^[\u4e00-\u9fa5]$/.test(s)) { // 单汉字答案（成语填空等）
+    const HANZI = ['大','小','多','少','上','下','左','右','前','后','高','矮','长','短','黑','白','红','绿','出','入','来','去','天','地','人','口','手','足','目','耳','山','水','火','木','金','土','日','月','风','雨','花','草','树','鸟','鱼','虫','马','牛','羊','龙','虎','兔','一','二','三','四','五','六','七','八','九','十','春','夏','秋','冬','东','南','西','北','中','国','好','坏','新','旧','明','暗','早','晚','开','关','甜','苦','香','轻','重','冷','热','宽','窄','真','假','对','错'];
+    for (const h of shuffleWith(rand, HANZI)) {
+      if (h !== s) cands.push(h);
+      if (cands.length >= 15) break;
+    }
+  }
+  const out = [];
+  for (const c of cands) {
+    if (c !== correct && existing.indexOf(c) < 0 && out.indexOf(c) < 0) out.push(c);
+    if (out.length >= 3) break;
+  }
+  return out;
+}
 function makeQ(q, correct, distractors, rand) {
   const pool = [];
   distractors.forEach(x => { if (x !== correct && pool.indexOf(x) < 0) pool.push(x); });
-  let i = 1;
+  let guard = 0;
+  while (pool.length < 3 && guard++ < 8) {
+    const more = smartDistract(correct, pool, rand);
+    if (!more.length) break;
+    more.forEach(x => { if (pool.length < 3 && pool.indexOf(x) < 0) pool.push(x); });
+  }
+  let i = 1; // 终极兜底：极端情况下仍保证 4 个不同选项，避免死循环
   while (pool.length < 3) {
     const x = `${correct}（${i++}）`;
     if (pool.indexOf(x) < 0) pool.push(x);
@@ -146,7 +189,7 @@ function mathThinkingQuestion(grade, rand) {
       case 4: {
         const seg = ri(rand, 3, 10); d = ri(rand, 2, 6);
         correct = (seg - 1) * d;
-        return makeQ(`把一根木头锯成 ${seg} 段，每锯一次要 ${d} 分钟，一共要多少分钟？`, String(correct), [String(seg * d), String((seg - 1) * d + d), String((seg - 2) * d)], rand);
+        return makeQ(`把一根木头锯成 ${seg} 段，每锯一次要 ${d} 分钟，一共要多少分钟？`, String(correct), [String(seg * d), String(seg * d + d), String((seg - 2) * d)], rand);
       }
       // 鸡兔同笼（小数据，列表推理）
       case 5: {
