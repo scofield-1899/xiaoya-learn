@@ -120,7 +120,7 @@ function mathThinkingQuestion(grade, rand) {
         a = ri(rand, 2, 9); d = ri(rand, 2, 7);
         const seq = [a, a + d, a + 2 * d, a + 3 * d];
         correct = a + 4 * d;
-        return makeQ(`按规律填数：${seq.join('，')}，（ ）`, String(correct), [String(a + 5 * d), String(a + 3 * d + 1), String(correct + d)], rand);
+        return makeQ(`按规律填数：${seq.join('，')}，（ ）`, String(correct), [String(a + 5 * d), String(a + 3 * d + 1), String(a + 5 * d + 1)], rand);
       }
       // 找规律（等比/倍增）
       case 1: {
